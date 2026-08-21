@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas Forensics | Enterprise Video Authenticity & Manipulation Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">VERITAS</span>
+                    <span class="brand-sub">VIDEO FORENSICS</span>
+                </div>
+            </div>
+
+            <div class="header-meta">
+                <div class="system-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-label" id="engineStatusText">ONNX Engine • Ready</span>
+                </div>
+                <div class="divider"></div>
+                <a href="/docs" target="_blank" class="nav-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    API Reference
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-workspace">
+        <!-- Upload & Ingestion Section -->
+        <section class="ingestion-section">
+            <div class="section-title-wrap">
+                <span class="eyebrow">DIGITAL MEDIA AUTHENTICATION</span>
+                <h1 class="page-title">Forensic Deepfake & Manipulation Analysis</h1>
+                <p class="page-desc">Run temporal convolutional inference, facial landmark tracking, and gradient-weighted activation mapping to verify video integrity.</p>
+            </div>
+
+            <div class="upload-container" id="dropZone">
+                <input type="file" id="videoInput" accept="video/mp4,video/avi,video/mov,video/mkv,video/webm" hidden>
+                
+                <div class="upload-state-idle" id="uploadIdleState">
+                    <div class="upload-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="upload-copy">
+                        <h3>Select video evidence or drag and drop</h3>
+                        <p>MP4, AVI, MOV, MKV, or WebM up to 100 MB</p>
+                    </div>
+                    <button class="btn btn-solid" onclick="document.getElementById('videoInput').click()">Select File</button>
+                </div>
+
+                <!-- Active Processing Bar -->
+                <div class="upload-state-processing" id="uploadProcessingState" style="display: none;">
+                    <div class="processing-header">
+                        <div class="spinner-wrap">
+                            <div class="spinner"></div>
+                            <span class="processing-title" id="processingStatusText">Analyzing video stream...</span>
+                        </div>
+                        <span class="processing-badge">PROCESSING</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="processing-detail">Extracting facial landmarks, running neural inference, and computing Grad-CAM saliency.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Results Dashboard -->
+        <div id="resultsContainer" style="display: none;" class="results-dashboard">
+            <!-- Executive Verdict Card -->
+            <section class="verdict-card" id="verdictCard">
+                <div class="verdict-left">
+                    <div class="verdict-status-pill" id="verdictStatusPill">
+                        <span class="pill-dot"></span>
+                        <span class="pill-text" id="verdictPillText">VERIFIED AUTHENTIC</span>
+                    </div>
+                    <h2 class="verdict-headline" id="verdictHeadline">Authentic Video Stream</h2>
+                    <p class="verdict-summary" id="verdictSummaryText">No significant synthetic artifacts or facial boundary manipulation detected across analyzed frames.</p>
+                </div>
+
+                <div class="verdict-right">
+                    <div class="kpi-grid">
+                        <div class="kpi-item">
+                            <span class="kpi-label">Confidence</span>
+                            <span class="kpi-value" id="kpiConfidence">98.4%</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-label">Risk Rating</span>
+                            <span class="kpi-value" id="kpiRisk">LOW</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span class="kpi-label">Manipulated Ratio</span>
+                            <span class="kpi-value" id="kpiRatio">0 / 30 frames</span>
+                        </div>
+                    </div>
+                    <div class="verdict-actions">
+                        <a id="downloadPdfBtn" href="#" class="btn btn-outline" target="_blank">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Export Forensic Report (PDF)
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forensic Studio (Two-Column Layout) -->
+            <section class="studio-grid">
+                <!-- Left: Temporal Timeline & Video -->
+                <div class="studio-card">
+                    <div class="card-top">
+                        <div class="card-title-group">
+                            <h3>Temporal Risk Timeline</h3>
+                            <span class="card-subtitle">Frame-by-frame probability distribution (0% Deepfake, 100% Authentic)</span>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+
+                    <div class="video-container" id="videoContainer" style="display: none;">
+                        <span class="video-tag">MEDIA STREAM PLAYBACK</span>
+                        <video id="videoPlayer" controls class="custom-video-player"></video>
+                    </div>
+                </div>
+
+                <!-- Right: Explainable AI & Face Inspector -->
+                <div class="studio-card">
+                    <div class="card-top">
+                        <div class="card-title-group">
+                            <h3>Visual Saliency & Artifact Inspector</h3>
+                            <span class="card-subtitle">Grad-CAM neural activation showing spatial anomaly focus</span>
+                        </div>
+                    </div>
+
+                    <div class="inspector-wrapper">
+                        <div class="frame-selector-row">
+                            <label for="frameDropdown" class="input-label">Inspected Frame:</label>
+                            <select id="frameDropdown" class="select-input"></select>
+                            <button id="toggleHeatmapBtn" class="btn btn-ghost">Toggle Overlay</button>
+                        </div>
+
+                        <div class="comparison-grid">
+                            <div class="comparison-pane">
+                                <div class="pane-header">
+                                    <span class="pane-title">CROPPED FACE LANDMARK</span>
+                                </div>
+                                <div class="preview-box">
+                                    <img id="rawFaceImg" src="" alt="Raw Face">
+                                </div>
+                            </div>
+                            <div class="comparison-pane">
+                                <div class="pane-header">
+                                    <span class="pane-title">GRAD-CAM ACTIVATION SALIENCY</span>
+                                </div>
+                                <div class="preview-box">
+                                    <img id="gradCamImg" src="" alt="Grad-CAM Saliency">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="telemetry-bar">
+                            <div class="telemetry-item">
+                                <span class="t-label">Timestamp</span>
+                                <span class="t-val" id="telemetryTimestamp">0.00s</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">Frame Verdict</span>
+                                <span class="t-val" id="telemetryVerdict">Real</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">Frame Confidence</span>
+                                <span class="t-val" id="telemetryConfidence">99.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metadata & Cryptographic Evidence Table -->
+            <section class="studio-card metadata-section">
+                <div class="card-top">
+                    <div class="card-title-group">
+                        <h3>Cryptographic Evidence & Media Specifications</h3>
+                        <span class="card-subtitle">Immutable SHA-256 verification and stream parameters</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <tbody>
+                            <tr>
+                                <td class="dt-key">Filename</td>
+                                <td class="dt-val" id="metaFilename">-</td>
+                                <td class="dt-key">File Size</td>
+                                <td class="dt-val" id="metaFileSize">-</td>
+                            </tr>
+                            <tr>
+                                <td class="dt-key">SHA-256 Hash</td>
+                                <td class="dt-val font-mono" id="metaHash" colspan="3">-</td>
+                            </tr>
+                            <tr>
+                                <td class="dt-key">Stream Duration & FPS</td>
+                                <td class="dt-val" id="metaDurationFps">-</td>
+                                <td class="dt-key">Native Resolution</td>
+                                <td class="dt-val" id="metaResolution">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <span>Veritas Digital Forensics Platform • Automated Video Authenticity & Manipulation Analysis</span>
+            <span class="footer-badge">ONNX • MediaPipe • FastAPI</span>
+        </div>
+    </footer>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

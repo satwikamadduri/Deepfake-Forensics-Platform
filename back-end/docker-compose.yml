@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  forensics-api:
+    build: .
+    container_name: deepfake-forensics-platform
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    volumes:
+      - ./uploads:/app/uploads
+      - ./reports:/app/reports
+    restart: unless-stopped
